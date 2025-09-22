@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Fluent • Blended DEX (Mock)</title>
+
+    <!-- TradingView -->
+    <script src="https://s3.tradingview.com/tv.js"></script>
+
+    <!-- Ethers v6 -->
+    <script src="https://unpkg.com/ethers@6.13.2/dist/ethers.umd.min.js"></script>
+
+    <!-- WalletConnect -->
+    <script src="https://cdn.jsdelivr.net/npm/@walletconnect/web3-provider@1.8.0/dist/umd/index.min.js"></script>
+
+    <!-- Your app -->
+    <script src="app.js" defer></script>
+
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <div class="left">
+        <div class="brand">
+          <div class="logo-slot">
+            <!-- Put fluent-logo.png in same folder to show here -->
+            <img src="logo.jpg" alt="Fluent Logo" />
+          </div>
+          <div class="brand-text">
+            <div class="title">Fluent DEX</div>
+            <div class="subtitle">Blended Execution</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="center">
+        <div class="market-info">
+          <div id="marketPair">ETH / FUSD</div>
+          <div id="marketPrice" class="price">$0.00</div>
+          <div id="marketChange" class="change">0%</div>
+        </div>
+      </div>
+
+      <div class="right">
+        <div class="balances-top">
+          <div class="balance-card">FUSD <span id="fusdTop">0</span></div>
+          <div class="balance-card">ETH <span id="ethTop">0</span></div>
+          <div class="balance-card">BTC <span id="btcTop">0</span></div>
+          <div class="balance-card">BNB <span id="bnbTop">0</span></div>
+        </div>
+        <div class="controls-top">
+          <button id="claimFaucet" class="btn glass">Claim Faucet</button>
+          <button id="connectBtn" class="btn primary">Connect Wallet</button>
+        </div>
+        <div id="addrShort" class="addr">Not connected</div>
+      </div>
+    </header>
+
+    <!-- MAIN LAYOUT -->
+    <main class="main">
+      <!-- Left: Chart -->
+      <section class="left-panel">
+        <div id="tv_chart_container" class="chartbox"></div>
+      </section>
+
+      <!-- Right: Swap + orderbox -->
+      <aside class="right-panel glass-card">
+        <div class="swap-top">
+          <h3>Swap</h3>
+          <div class="pair-select">
+            <select id="pairToken">
+              <option value="ETH">ETH / FUSD</option>
+              <option value="BTC">BTC / FUSD</option>
+              <option value="BNB">BNB / FUSD</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="swap-box">
+          <div class="row">
+            <div class="token-block">
+              <label>From</label>
+              <div class="token-input">
+                <div class="token-select" id="fromTokenSelect"></div>
+                <input id="fromAmount" placeholder="0.00" inputmode="decimal" />
+                <button class="max-btn" id="maxFrom">Max</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="swap-rate" id="swapRate">1 ETH ≈ $0.00</div>
+
+          <div class="row">
+            <div class="token-block">
+              <label>To</label>
+              <div class="token-input">
+                <div class="token-select" id="toTokenSelect"></div>
+                <input
+                  id="toAmount"
+                  placeholder="0.00"
+                  inputmode="decimal"
+                  readonly
+                />
+              </div>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button id="swapBtn" class="btn primary big">Swap</button>
+          </div>
+
+          <div class="mini-log glass" id="txLog">Log: ready.</div>
+        </div>
+
+        <div class="info-foot">
+          <small>Mock balances (local only). Prices from CoinGecko.</small>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Minimal wallet modal (hidden) -->
+    <div id="walletModal" class="wallet-modal hidden">
+      <div class="wm-card glass">
+        <h4>Connect Wallet</h4>
+        <div class="wm-grid">
+          <button class="wm-btn" id="wmMeta">MetaMask / Injected</button>
+          <button class="wm-btn" id="wmRabby">Rabby (Injected)</button>
+          <button class="wm-btn" id="wmOKX">OKX Wallet</button>
+          <button class="wm-btn" id="wmWalletConnect">WalletConnect</button>
+          <button class="wm-btn" id="wmPhantom">Phantom (Solana)</button>
+        </div>
+        <button class="wm-close" id="wmClose">Close</button>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
